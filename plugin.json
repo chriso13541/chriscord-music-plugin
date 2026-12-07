@@ -2,7 +2,7 @@
   "manifest": 1,
   "id": "music",
   "name": "Music",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "Plays music from YouTube, SoundCloud, Bandcamp and other links in voice channels. Type /music play <link or search> in a channel it can read, or use its panel; it joins your call with its own encrypted audio.",
   "author": "Chriscord",
   "homepage": "https://github.com/chriso13541/chriscord-music-plugin",
