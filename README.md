@@ -42,6 +42,8 @@ server, or build on the bot API.)
    joining calls, speaking in them, and using the internet (it downloads
    what it plays). Choose:
    - the **voice channels** it may play in;
+   - the **text channels** `/music` may be used in. Pick none and it works
+     in all of them;
    - any **settings** you want to change.
 
    Then press Install. The plugin starts and joins the member list as
@@ -64,7 +66,8 @@ link or search, and the queue (hover over a track to take it out). Anyone
 can use it; the buttons that change what's playing need you to be in its
 call.
 
-**Commands.** Type them in the message box of a text channel:
+**Commands.** Type them in the message box of a text channel (one of those
+it was given, if it was given any):
 `/music play never gonna give you up`. Type `/` and the app lists the
 plugins; then their commands, then each one's arguments, and colours the
 command. Tab or Enter picks a suggestion (Enter only sends once there's

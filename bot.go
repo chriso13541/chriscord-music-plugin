@@ -22,6 +22,8 @@ type Bot struct {
 	ui    *panelUI  // the Music panel (pluginui.go)
 	auto  *autoplay // what's been played, and autoplay (autoplay.go)
 
+	channels *givenChannels // where /music may be used (channels.go)
+
 	joinMu sync.Mutex // one "get into the right call" at a time (/music play)
 	turns  turns      // plays queue in the order asked for (commands.go)
 
@@ -33,6 +35,7 @@ type Bot struct {
 
 func newBot(cfg config, c *chriscordbot.Bot, y *ytdlp) *Bot {
 	b := &Bot{cfg: cfg, c: c, ytdlp: y, searches: map[string]searchResult{}}
+	b.channels = &givenChannels{load: c.Channels}
 	b.pl = newPlayer(b)
 	b.ui = newPanelUI(b)
 	b.auto = newAutoplay(b)
@@ -55,7 +58,10 @@ func newBot(cfg config, c *chriscordbot.Bot, y *ytdlp) *Bot {
 	c.OnEvent = b.onEvent
 	c.OnLaneOpen = b.onLaneOpen // pluginui.go
 	c.OnLane = b.onLane
-	c.OnConnect = b.ui.reconnected
+	c.OnConnect = func() {
+		b.ui.reconnected()
+		b.refreshChannels()
+	}
 	return b
 }
 

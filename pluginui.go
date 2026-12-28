@@ -61,6 +61,8 @@ var commandArg = map[string]string{
 // answered in the clear.
 func (b *Bot) onEvent(e chriscordbot.Event) {
 	switch e.Type {
+	case "bots_updated", "rooms_updated": // the owner may have changed its channels
+		b.refreshChannels()
 	case "plugin_command", "plugin_action":
 		var ev uiEvent
 		_ = json.Unmarshal(e.Raw, &ev)
@@ -111,6 +113,12 @@ func (b *Bot) onLane(s *chriscordbot.LaneSession, raw json.RawMessage) {
 	switch m.T {
 	case "command":
 		cmd := strings.ToLower(m.Command)
+		// The server can't check this one: it can't read what's on a lane.
+		if why := b.channels.refuse(m.Board); why != "" {
+			logf("app: %s: /%s %s refused: not in a channel it takes commands in", who, b.cfg.PluginID, cmd)
+			tell(why)
+			return
+		}
 		arg := strings.TrimSpace(m.Args[commandArg[cmd]])
 		logf("app: %s: /%s %s %s", who, b.cfg.PluginID, cmd, arg)
 		board := m.Board
